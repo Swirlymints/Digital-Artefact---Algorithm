@@ -14,7 +14,7 @@ public class DigitalArtefact
         String surname = myscanner.nextLine();
 
         System.out.println("How old are you?");
-        String age = myscanner.nextLine();
+        int age = myscanner.nextInt();
 
         System.out.println("What country are you from?");
         String country = myscanner.nextLine();
@@ -37,6 +37,8 @@ public class DigitalArtefact
         
         String choice = "yes";
 
+        
+
         while(choice.equals("yes"))
         {
             System.out.println("Please select (1-4)");
@@ -52,7 +54,7 @@ public class DigitalArtefact
 
             if(option == 1)
             {
-                option1(choice, fname, myscanner);
+                option1(choice, fname, surname, age, country, myscanner);
             }
 
             else if(option == 2)
@@ -71,7 +73,7 @@ public class DigitalArtefact
             }
         }
 
-        while(!choice.equals("no"))
+        while(!choice.equals("no") || !choice.equals("quit"))
         {
             System.out.println("Do you wish to proceed? (Yes/No)");
             choice = myscanner.nextLine();
@@ -79,13 +81,17 @@ public class DigitalArtefact
 
         System.out.println("The programme will exit now. Goodbye!");
 
+        
+
 
     }
 
-    public static void option1(String choice, String fname, Scanner myscanner)
+    public static void option1(String choice, String fname, String surname, int age, String country, Scanner myscanner)
     {
-        System.out.println("Great job " + fname + " you have selected the first option");
-        System.out.println("Do you wish to proceed? (Yes/No)");
+        System.out.println("Fetching account details...");
+        String strage = String.valueOf(age);
+        account(fname,surname,strage,country);
+        System.out.println("Would you like to go back to the menu or quit? (Yes/Quit)");
         choice = myscanner.nextLine();
     }
     
@@ -108,6 +114,13 @@ public class DigitalArtefact
         System.out.println("Great job " + fname + " you have selected the fourth option");
         System.out.println("Do you wish to proceed? (Yes/No)");
         choice = myscanner.nextLine();
+    }
+
+    public static void account(String fname, String surname, String age, String country)
+    {
+        System.out.println("Name: " + fname + " " + surname);
+        System.out.println("Age: " + age);
+        System.out.println("Country: " + country); 
     }
 
     public static void fyp()
