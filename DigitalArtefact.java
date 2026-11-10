@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class DigitalArtefact 
 {
@@ -15,6 +15,7 @@ public class DigitalArtefact
 
         System.out.println("How old are you?");
         int age = myscanner.nextInt();
+        myscanner.nextLine();
 
         System.out.println("What country are you from?");
         String country = myscanner.nextLine();
@@ -24,6 +25,12 @@ public class DigitalArtefact
 
         System.out.println("What is your favourite food?");
         String food = myscanner.nextLine();
+
+        System.out.println("What is your favourite show?");
+        String faveshow = myscanner.nextLine();
+
+        System.out.println("What is your favourite Character from " + faveshow + "?");
+        String favechar = myscanner.nextLine();
 
         System.out.println("Ok, all the information has been gathered.");
 
@@ -123,9 +130,9 @@ public class DigitalArtefact
         System.out.println("Country: " + country); 
     }
 
-    public static void fyp()
+    public static void fyp(String fname, String surname, String age, String country, String food, String hobby)
     {
-        
+        String[] posts = {};
     }
 
 }
