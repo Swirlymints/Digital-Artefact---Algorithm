@@ -11,7 +11,7 @@ public class DigitalArtefact
         String fname = myscanner.nextLine();
 
         System.out.println("What is your surname?");
-        String surname = myscanner.nextLine();
+        String lname = myscanner.nextLine();
 
         System.out.println("How old are you?");
         int age = myscanner.nextInt();
@@ -32,9 +32,11 @@ public class DigitalArtefact
         System.out.println("What is your favourite Character from " + faveshow + "?");
         String favechar = myscanner.nextLine();
 
+        User Myuser = new User (fname, lname, age, country, hobby, food, faveshow, favechar);
+
         System.out.println("Ok, all the information has been gathered.");
 
-        System.out.println("Welcome to the Imagisphere " + fname + " " + surname + ".");
+        System.out.println("Welcome to the Imagisphere " + fname + " " + lname + ".");
 
         System.out.println("Menu:");
         System.out.println("Option 1: See your Account information");
@@ -61,7 +63,7 @@ public class DigitalArtefact
 
             if(option == 1)
             {
-                option1(choice, fname, surname, age, country, myscanner);
+                option1(choice, fname, lname, age, country, myscanner);
             }
 
             else if(option == 2)
@@ -93,46 +95,46 @@ public class DigitalArtefact
 
     }
 
-    public static void option1(String choice, String fname, String surname, int age, String country, Scanner myscanner)
+    public static String option1(String choice, String fname, String lname, int age, String country, Scanner myscanner)
     {
         System.out.println("Fetching account details...");
         String strage = String.valueOf(age);
-        account(fname,surname,strage,country);
+        account(fname,lname,strage,country);
         System.out.println("Would you like to go back to the menu or quit? (Yes/Quit)");
-        choice = myscanner.nextLine();
+        return choice = myscanner.nextLine();
     }
     
-    public static void option2(String choice, String fname, Scanner myscanner)
+    public static String option2(String choice, String fname, Scanner myscanner)
     {
         System.out.println("Great job " + fname + " you have selected the second option");
         System.out.println("Do you wish to proceed? (Yes/No)");
-        choice = myscanner.nextLine();
+        return choice = myscanner.nextLine();
     }
 
-    public static void option3(String choice, String fname, Scanner myscanner)
+    public static String option3(String choice, String fname, Scanner myscanner)
     {
         System.out.println("Great job " + fname + " you have selected the third option");
         System.out.println("Do you wish to proceed? (Yes/No)");
-        choice = myscanner.nextLine();
+        return choice = myscanner.nextLine();
     }
 
-    public static void option4(String choice, String fname, Scanner myscanner)
+    public static String option4(String choice, String fname, Scanner myscanner)
     {
         System.out.println("Great job " + fname + " you have selected the fourth option");
         System.out.println("Do you wish to proceed? (Yes/No)");
-        choice = myscanner.nextLine();
+        return choice = myscanner.nextLine();
     }
 
-    public static void account(String fname, String surname, String age, String country)
+    public static void account(String fname, String lname, String age, String country)
     {
-        System.out.println("Name: " + fname + " " + surname);
+        System.out.println("Name: " + fname + " " + lname);
         System.out.println("Age: " + age);
         System.out.println("Country: " + country); 
     }
 
-    public static void fyp(String fname, String surname, String age, String country, String food, String hobby)
+    public static void fyp(String fname, String lname, String age, String country, String food, String hobby)
     {
-        String[] posts = {};
+        
     }
 
 }
