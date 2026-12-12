@@ -34,6 +34,13 @@ public class DigitalArtefact
 
         User Myuser = new User (fname, lname, age, country, hobby, food, faveshow, favechar);
 
+        ArrayList<User> users = PresetData.createUsers();
+
+        ArrayList<String> postPresets = PresetData.createPosts(users, Myuser);
+
+
+        ArrayList<Post> posts = PresetData.generatePosts(users, postPresets);
+
         System.out.println("Ok, all the information has been gathered.");
 
         System.out.println("Welcome to the Imagisphere " + fname + " " + lname + ".");
@@ -68,7 +75,7 @@ public class DigitalArtefact
 
             else if(option == 2)
             {
-                option2(choice, fname, myscanner);
+                option2(choice, fname, myscanner, posts);
             }
 
             else if(option == 3)
@@ -90,9 +97,6 @@ public class DigitalArtefact
 
         System.out.println("The programme will exit now. Goodbye!");
 
-        
-
-
     }
 
     public static String option1(String choice, String fname, String lname, int age, String country, Scanner myscanner)
@@ -104,9 +108,11 @@ public class DigitalArtefact
         return choice = myscanner.nextLine();
     }
     
-    public static String option2(String choice, String fname, Scanner myscanner)
+    public static String option2(String choice, String fname, Scanner myscanner, ArrayList<Post>posts)
     {
         System.out.println("Great job " + fname + " you have selected the second option");
+        new PostFrame(posts);
+        
         System.out.println("Do you wish to proceed? (Yes/No)");
         return choice = myscanner.nextLine();
     }
