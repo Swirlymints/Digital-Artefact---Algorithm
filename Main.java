@@ -241,6 +241,7 @@ public class Main
 
             System.out.println("\n----------------------");
             System.out.println(selectedUser.getFname() + " " + selectedUser.getLname());
+            selectedUser.displayAccountType();
             System.out.println("----------------------");
 
             // Display all posts belonging to that user

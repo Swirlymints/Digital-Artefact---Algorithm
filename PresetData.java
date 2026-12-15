@@ -9,11 +9,15 @@ public class PresetData
 
         users.add(new User("Harry", "Potter", 18, "UK", "Quidditch", "Chicken", "Doctor Who", "The Doctor"));
         users.add(new User("Marinette", "Dupain-Cheng", 14, "France", "Sewing", "Macrons", "Spiderman", "Peter Parker"));
+        users.add(new TrollAccount("Tom", "Troll", 25, "UK","Arguing", "Pizza", "Breaking Bad", "Walter White"));
         users.add(new User("Kazuma", "Kiryu", 37, "Japan", "Pocket Circuit", "Ramen", "Jojo", "Jonathan"));
         users.add(new User("Mary", "Poppins", 29, "UK", "Hiking", "Cake", "Peter Pan", "Wendy"));
+        users.add(new TrollAccount("Shrek", "Swamp", 40, "Swamp","Onions", "Donkey", "Puss in Boots", "Shrek"));
         users.add(new User("SpongeBob", "SquarePants", 20, "Bikini Bottom", "Jellyfishing", "Krabby Patties", "The Office", "Dwight Schrute"));
         users.add(new User("Satoru", "Gojo", 28, "Japan", "Teaching", "Sweets", "Jujutsu Kaisen", "Yuji Itadori"));
         users.add(new User("Optimus", "Prime", 1000, "Cybertron", "Helping others", "Energon", "Transformers", "Bumblebee"));
+        users.add(new TrollAccount("Karen", "Complainer", 35, "USA","Arguing online", "Cold pizza", "Reality TV", "The Joker"
+));
         return users;
     }
 
@@ -37,6 +41,9 @@ public class PresetData
             postPresets.add("All the uncs be " + user.getAge() + " saying they're still in their prime.");  
         }
 
+        postPresets.add("I woke up today and chose violence.");
+        postPresets.add("Your opinion is objectively terrible.");
+
 
         return postPresets;
     }
@@ -56,12 +63,21 @@ public class PresetData
         {
             for (int i = 0; i < 3; i++)
             {
-                int presetNumber = random.nextInt(postPresets.size());
+                int presetNumber;
+
+                if (author instanceof TrollAccount)
+                {
+                    presetNumber = random.nextInt(postPresets.size());
+                }
+                else
+                {
+                    presetNumber = random.nextInt(postPresets.size() - 2);;
+                }
 
                 User mentionedUser = null;
 
                 // Check whether this is a user-specific post
-                if (presetNumber >= 4)
+                if (presetNumber >= 4 && presetNumber < 4 + (users.size() * 6))
                 {
                     mentionedUser = users.get((presetNumber - 4) / 6);
                 }
@@ -71,15 +87,20 @@ public class PresetData
                 // Don't allow users to mention themselves
                 while (mentionedUser == author)
                 {
-                    presetNumber = random.nextInt(postPresets.size());
-
-                    if (presetNumber >= 4)
+                    if (author instanceof TrollAccount)
                     {
-                        mentionedUser = users.get((presetNumber - 4) / 6);
+                        presetNumber = random.nextInt(postPresets.size());
                     }
                     else
                     {
-                        mentionedUser = null;
+                        presetNumber = random.nextInt(postPresets.size() - 2);
+                    }
+
+                    mentionedUser = null;
+
+                    if (presetNumber >= 4 && presetNumber < 4 + (users.size() * 6))
+                    {
+                        mentionedUser = users.get((presetNumber - 4) / 6);
                     }
                 }
 
@@ -108,6 +129,9 @@ public class PresetData
             commentPresets.add("@" + user.getFname() + " bro");   
         }
 
+        commentPresets.add("Imagine posting this");
+        commentPresets.add("No one asked for this btw.");
+
 
         return commentPresets;
     }
@@ -126,26 +150,32 @@ public class PresetData
         // Generate 6 random comments per post (Change num to have more comments per post)
         for (int i = 0; i < 6; i++)
         {
-            // Randomly select a comment preset
-            int presetNumber = random.nextInt(commentPresets.size());
-
+            int presetNumber = 0;
             User mentionedUser = null;
-
-            // Check whether the preset mentions a user
-            if (presetNumber >= 4)
-            {
-                int userIndex = (presetNumber - 4)/3;
-                mentionedUser = users.get(userIndex);
-            }
-
-            // makes sure that the author of the comment isnt the same as the author of the post
             User author;
 
             do
             {
                 author = users.get(random.nextInt(users.size()));
+
+                if (author instanceof TrollAccount)
+                {
+                    presetNumber = random.nextInt(commentPresets.size());
+                }
+                else
+                {
+                    presetNumber = random.nextInt(commentPresets.size() - 2);
+                }
+
+                mentionedUser = null;
+
+                if (presetNumber >= 4 && presetNumber < 4 + (users.size() * 3))
+                {
+                    mentionedUser = users.get((presetNumber - 4) / 3);
+                }
+
             }
-            while (author == postAuthor || (mentionedUser != null && author == mentionedUser));
+            while (author == postAuthor || author == mentionedUser);
 
             String content = commentPresets.get(presetNumber);
             comments.add(new Comment(author, mentionedUser, content));

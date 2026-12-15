@@ -9,16 +9,16 @@ public class User
     private String show;
     private String character;
 
-    public User(String newFname, String newLname, int newAge, String newCountry, String newHobby, String newFood, String newShow, String newChar)
+    public User(String fname, String lname, int age, String country, String hobby, String food, String show, String character)
     {
-        this.fname = newFname;
-        this.lname = newLname;
-        this.age = newAge;
-        this.country = newCountry;
-        this.hobby = newHobby;
-        this.food = newFood;
-        this.show = newShow;
-        this.character = newChar;
+        this.fname = fname;
+        this.lname = lname;
+        this.age = age;
+        this.country = country;
+        this.hobby = hobby;
+        this.food = food;
+        this.show = show;
+        this.character = character;
     }
     //Getters and setters for all the attributes
     public String getFname()
@@ -26,9 +26,9 @@ public class User
         return fname;
     }
 
-    public void setFname(String newFname)
+    public void setFname(String fname)
     {
-        this.fname = newFname;
+        this.fname = fname;
     }
 
     public String getLname()
@@ -36,9 +36,9 @@ public class User
         return lname;
     }
 
-    public void setLname(String newLname)
+    public void setLname(String lname)
     {
-        this.lname = newLname;
+        this.lname = lname;
     }
 
     public int getAge()
@@ -46,9 +46,9 @@ public class User
         return age;
     }
 
-    public void setAge(int newAge)
+    public void setAge(int age)
     {
-        this.age = newAge;
+        this.age = age;
     }
 
     public String getCountry()
@@ -56,9 +56,9 @@ public class User
         return country;
     }
 
-    public void setCountry(String newCountry)
+    public void setCountry(String country)
     {
-        this.country = newCountry;
+        this.country = country;
     }
 
     public String getHobby()
@@ -66,9 +66,9 @@ public class User
         return hobby;
     }
 
-    public void setHobby(String newHobby)
+    public void setHobby(String hobby)
     {
-        this.fname = newHobby;
+        this.fname = hobby;
     }
 
     public String getFood()
@@ -76,9 +76,9 @@ public class User
         return food;
     }
 
-    public void setFood(String newFood)
+    public void setFood(String food)
     {
-        this.food = newFood;
+        this.food = food;
     }
 
     public String getShow()
@@ -86,9 +86,9 @@ public class User
         return show;
     }
 
-    public void setShow(String newShow)
+    public void setShow(String show)
     {
-        this.show = newShow;
+        this.show = show;
     }
 
     public String getCharacter()
@@ -96,8 +96,13 @@ public class User
         return character;
     }
 
-    public void setCharacter(String newChar)
+    public void setCharacter(String character)
     {
-        this.character = newChar;
+        this.character = character;
+    }
+
+    public void displayAccountType()
+    {
+        System.out.println("Account type: Normal User");
     }
 }

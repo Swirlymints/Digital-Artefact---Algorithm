@@ -16,7 +16,7 @@ public class Post
         this.comments = new ArrayList<>();
     }
 
-    //getters and setters
+    //getters
     public User getAuthor()
     {
         return author;
