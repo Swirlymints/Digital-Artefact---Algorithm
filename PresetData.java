@@ -17,20 +17,23 @@ public class PresetData
         return users;
     }
 
+    //Contains all the comments that can appear under a post
     public static ArrayList<String> createPosts(ArrayList<User> users, User Myuser)
     {
         ArrayList<String> postPresets = new ArrayList<>();
 
-        postPresets.add("Whats everyones favourite food?");
-        postPresets.add("Anyone watching anything good?");
-        postPresets.add("Whats everyone's plans for the weekend?");
-        postPresets.add("Does anyone have any recommendations?");
+        postPresets.add("Whats everyones favourite brainrot?");
+        postPresets.add("Who killed Biggie Cheese?");
+        postPresets.add("Whats everyone's plans for the Miku concert?");
+        postPresets.add("Triple T wont let me hit :(");
 
         for(User user : users)
         {
             postPresets.add("Hot take, I hate " + user.getFname());
             postPresets.add("Does anyone agree that " + user.getCharacter() + " is the best?");
             postPresets.add("Greetings to those from " + user.getCountry() + "!");
+            postPresets.add("I've been getting really into " + user.getHobby() + " lately.");
+            postPresets.add("People who still watch " + user.getShow() + " need to get some help.");
             postPresets.add("All the uncs be " + user.getAge() + " saying they're still in their prime.");  
         }
 
@@ -38,6 +41,7 @@ public class PresetData
         return postPresets;
     }
 
+    //This is how the posts + comments will be printed in the console
     public static ArrayList<Post> generatePosts(ArrayList<User> users, ArrayList<String> postPresets)
     {
         ArrayList<Post> posts = new ArrayList<>();
@@ -59,8 +63,10 @@ public class PresetData
                 // Check whether this is a user-specific post
                 if (presetNumber >= 4)
                 {
-                    mentionedUser = users.get((presetNumber - 4) / 4);
+                    mentionedUser = users.get((presetNumber - 4) / 6);
                 }
+
+                //Change top and first if general posts are added, change the latter if mentioned posts are added
 
                 // Don't allow users to mention themselves
                 while (mentionedUser == author)
@@ -69,7 +75,7 @@ public class PresetData
 
                     if (presetNumber >= 4)
                     {
-                        mentionedUser = users.get((presetNumber - 4) / 4);
+                        mentionedUser = users.get((presetNumber - 4) / 6);
                     }
                     else
                     {
@@ -85,6 +91,7 @@ public class PresetData
         return posts;
     }
 
+    // All the possible comments that can appear under a post
     public static ArrayList<String> createComments(ArrayList<User> users, User Myuser)
     {
         ArrayList<String> commentPresets = new ArrayList<>();
@@ -105,6 +112,7 @@ public class PresetData
         return commentPresets;
     }
 
+    // prints 6 comments under a post
     public static ArrayList<Comment> generateComments(ArrayList<User> users, ArrayList<String> commentPresets, User postAuthor)
     {
         ArrayList<Comment> comments = new ArrayList<>();
@@ -130,6 +138,7 @@ public class PresetData
                 mentionedUser = users.get(userIndex);
             }
 
+            // makes sure that the author of the comment isnt the same as the author of the post
             User author;
 
             do

@@ -52,8 +52,7 @@ public class Main
 
         for (Post post : posts)
         {
-            ArrayList<Comment> postComments =
-            PresetData.generateComments(users, commentPresets, post.getAuthor());
+            ArrayList<Comment> postComments = PresetData.generateComments(users, commentPresets, post.getAuthor());
 
             for (Comment comment : postComments)
             {

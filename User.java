@@ -20,7 +20,7 @@ public class User
         this.show = newShow;
         this.character = newChar;
     }
-    
+    //Getters and setters for all the attributes
     public String getFname()
     {
         return fname;
@@ -61,7 +61,7 @@ public class User
         this.country = newCountry;
     }
 
-    public String gethobby()
+    public String getHobby()
     {
         return hobby;
     }

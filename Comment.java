@@ -11,6 +11,7 @@ public class Comment
         this.content = content;
     }
 
+    //getters
     public User getAuthor()
     {
         return author;

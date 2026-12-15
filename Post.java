@@ -16,6 +16,7 @@ public class Post
         this.comments = new ArrayList<>();
     }
 
+    //getters and setters
     public User getAuthor()
     {
         return author;
@@ -36,6 +37,7 @@ public class Post
         return comments;
     }
     
+    //adds array of comments to the post
     public void addComment(Comment comment)
     {
         comments.add(comment);

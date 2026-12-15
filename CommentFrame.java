@@ -4,6 +4,7 @@ public class CommentFrame
 {
     public CommentFrame(ArrayList<Comment> comments)
     {
+        //preset for how the comments are layed out under the posts
         for(Comment comment : comments)
         {
             System.out.println("----------------------");
