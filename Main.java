@@ -254,8 +254,8 @@ public class Main
                 }
             }
 
-            System.out.println("\n1. View another user");
-            System.out.println("Press x to return to menu");
+            System.out.println("\nPress enter to view another user");
+            System.out.println("Enter x to return to menu");
 
             choice = myscanner.nextLine();
         }

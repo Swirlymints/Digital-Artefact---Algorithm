@@ -26,11 +26,13 @@ public class PresetData
     {
         ArrayList<String> postPresets = new ArrayList<>();
 
+        // General posts
         postPresets.add("Whats everyones favourite brainrot?");
         postPresets.add("Who killed Biggie Cheese?");
         postPresets.add("Whats everyone's plans for the Miku concert?");
         postPresets.add("Triple T wont let me hit :(");
 
+        //Personalised posts
         for(User user : users)
         {
             postPresets.add("Hot take, I hate " + user.getFname());
@@ -41,8 +43,9 @@ public class PresetData
             postPresets.add("All the uncs be " + user.getAge() + " saying they're still in their prime.");  
         }
 
+        // troll posts
         postPresets.add("I woke up today and chose violence.");
-        postPresets.add("Your opinion is objectively terrible.");
+        postPresets.add("I voted for Trump.");
 
 
         return postPresets;
@@ -94,10 +97,12 @@ public class PresetData
                     else
                     {
                         presetNumber = random.nextInt(postPresets.size() - 2);
+                        // Makes sure normal users can get access to troll posts
                     }
 
                     mentionedUser = null;
 
+                    // Skips the 4 general presets, then calculates which user's group of 6 personalised posts was selected
                     if (presetNumber >= 4 && presetNumber < 4 + (users.size() * 6))
                     {
                         mentionedUser = users.get((presetNumber - 4) / 6);
@@ -117,11 +122,13 @@ public class PresetData
     {
         ArrayList<String> commentPresets = new ArrayList<>();
 
+        // general comments
         commentPresets.add("Ts aint tuff");
         commentPresets.add("Ts is peak fr");
         commentPresets.add("Never let bro cook again");
         commentPresets.add("The confidence is impressive");
 
+        // personalised comments
         for(User user : users)
         {
             commentPresets.add("@" + user.getFname() + " goofy ahh post");
@@ -129,8 +136,10 @@ public class PresetData
             commentPresets.add("@" + user.getFname() + " bro");   
         }
 
+        // troll comments
         commentPresets.add("Imagine posting this");
         commentPresets.add("No one asked for this btw.");
+        commentPresets.add("Bot");
 
 
         return commentPresets;
@@ -164,7 +173,8 @@ public class PresetData
                 }
                 else
                 {
-                    presetNumber = random.nextInt(commentPresets.size() - 2);
+                    presetNumber = random.nextInt(commentPresets.size() - 3);
+                    //This makes sure normal users dont access the troll comments
                 }
 
                 mentionedUser = null;
@@ -179,6 +189,7 @@ public class PresetData
 
             String content = commentPresets.get(presetNumber);
             comments.add(new Comment(author, mentionedUser, content));
+            // Makes sure the comments are printed
         }
         return comments;
     }
