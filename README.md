@@ -1,2 +1,2 @@
 # Imagisphere
-When running the code, just enter some details, these wont be saved if you exit the program.
+When running the code, run from Main.java and just enter some details, these wont be saved if you exit the program.
